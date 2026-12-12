@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Great Hunt | Chogorian Name Directory</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at top, #30343a, #171a1e 60%, #0c0e11);
+    color: #eee8dc;
+    font-family: Georgia, serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 810px;
+    min-height: 100vh;
+    padding: 45px;
+    text-align: center;
+    background: rgba(15,18,22,.95);
+    border-left: 1px solid #77736a;
+    border-right: 1px solid #77736a;
+    box-shadow: 0 0 35px rgba(0,0,0,.6);
+}
+
+.symbol {
+    font-size: 42px;
+    color: #c6a75e;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 40px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #eee8dc;
+}
+
+.subtitle {
+    color: #c5a45e;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+.divider {
+    width: 85%;
+    height: 1px;
+    background: #8c784d;
+    margin: 35px auto;
+}
+
+.description {
+    color: #aaa9a4;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    text-align: left;
+    color: #c5a45e;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 25px 0 12px;
+}
+
+.section-description {
+    text-align: left;
+    color: #999a9a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: -3px 0 12px;
+}
+
+select {
+    width: 100%;
+    padding: 17px 20px;
+    background: #24282d;
+    border: 1px solid #716b60;
+    border-radius: 4px;
+    color: #eee8dc;
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-family: Georgia, serif;
+    outline: none;
+}
+
+select:focus {
+    border-color: #c5a45e;
+}
+
+.result {
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #202429;
+    border: 1px solid #8c784d;
+    padding: 25px 15px;
+    margin: 35px 0 25px;
+}
+
+.result-label {
+    font-size: 12px;
+    color: #c5a45e;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+#selectedName {
+    font-size: 30px;
+    color: #f0e6d1;
+    overflow-wrap: anywhere;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+    border: 1px solid #c5a45e;
+    background: #a52b27;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    background: #c23a34;
+}
+
+.copy-button {
+    background: #292d32;
+    border-color: #77736a;
+}
+
+.copy-button:hover {
+    background: #41464d;
+}
+
+.reset-button {
+    background: transparent;
+    border-color: #77736a;
+    color: #aaa9a4;
+}
+
+.reset-button:hover {
+    background: #292d32;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #777873;
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+    }
+
+    .container {
+        padding: 40px 22px;
+    }
+
+    h1 {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    #selectedName {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="symbol">⚔</div>
+
+    <h1>The Great Hunt</h1>
+
+    <div class="subtitle">
+        Chogorian Name Directory
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        Every warrior of Chogoris carries a name worthy of remembrance.
+        Browse the naming directory and choose the name, lineage,
+        and epithet by which you shall be known upon the Great Hunt.
+    </p>
+
+
+    <!-- FIRST NAME SELECTION -->
+
+    <div class="section-title">
+        I. First Name
+    </div>
+
+    <p class="section-description">
+        Choose the name by which your warrior shall be known.
+    </p>
+
+    <select id="firstName">
+        <option value="">Select a First Name</option>
+    </select>
+
+
+    <!-- LAST NAME SELECTION -->
+
+    <div class="section-title">
+        II. Last Name / Clan Name
+    </div>
+
+    <p class="section-description">
+        Choose the clan or family name that shall accompany your warrior.
+    </p>
+
+    <select id="lastName">
+        <option value="">Select a Last Name</option>
+    </select>
+
+
+    <!-- EPITHET SELECTION -->
+
+    <div class="section-title">
+        III. Warrior Epithet
+    </div>
+
+    <p class="section-description">
+        Choose an earned title, battlefield distinction, or leave it blank.
+    </p>
+
+    <select id="epithet">
+        <option value="">No Epithet</option>
+    </select>
+
+
+    <!-- FINAL NAME DISPLAY -->
+
+    <div class="result">
+
+        <div class="result-label">
+            Your Chogorian Name
+        </div>
+
+        <div id="selectedName" aria-live="polite">
+            Awaiting Your Selection...
+        </div>
+
+    </div>
+
+
+    <button id="assembleButton" type="button">
+        Assemble My Name
+    </button>
+
+    <button class="copy-button" id="copyButton" type="button">
+        Copy Name
+    </button>
+
+    <button class="reset-button" id="resetButton" type="button">
+        Reset Selection
+    </button>
+
+
+    <div class="footer">
+        FOR THE KHAN. FOR THE CHAPTER. FOR THE EMPEROR.
+        <br>
+        THE GREAT HUNT NEVER ENDS.
+    </div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// FIRST NAME DIRECTORY
+// ==========================================
+
+const firstNames = [
+    "Baatar",
+    "Chogan",
+    "Jochi",
+    "Temur",
+    "Qulan",
+    "Suboden",
+    "Hasik",
+    "Qin",
+    "Jubal",
+    "Khajog",
+    "Boro",
+    "Altan",
+    "Khasar",
+    "Mergen",
+    "Toghrul",
+    "Arslan",
+    "Kaidu",
+    "Orlok",
+    "Batu",
+    "Yesugei",
+    "Khorchin",
+    "Naran",
+    "Tengri",
+    "Saran",
+    "Borchu",
+    "Mangu",
+    "Oirat",
+    "Keshig",
+    "Jebe",
+    "Tumen",
+    "Bayan",
+    "Temujin",
+    "Sukh",
+    "Esen",
+    "Kublai",
+    "Ogedei",
+    "Noyan",
+    "Aruq",
+    "Jangar",
+    "Khur",
+    "Sogai",
+    "Yul",
+    "Moran",
+    "Tarkhan",
+    "Ulan",
+    "Qorchi",
+    "Altai",
+    "Chuluun",
+    "Borte",
+    "Qasar",
+    "Khuriltai",
+    "Mongke",
+    "Boroq",
+    "Ochir",
+    "Jalair",
+    "Tarkai",
+    "Orda",
+    "Suld",
+    "Nergui",
+    "Tsolmon",
+    "Aldar",
+    "Amar",
+    "Anar",
+    "Ariun",
+    "Baat",
+    "Bagatur",
+    "Bileg",
+    "Bilguun",
+    "Buyan",
+    "Chagatai",
+    "Chingis",
+    "Dalan",
+    "Delger",
+    "Erden",
+    "Erkh",
+    "Ganbaatar",
+    "Gantulga",
+    "Gerege",
+    "Gurhan",
+    "Hulan",
+    "Ider",
+    "Iltan",
+    "Jargal",
+    "Javkhlan",
+    "Khas",
+    "Khulan",
+    "Khurgen",
+    "Mandakh",
+    "Munkh",
+    "Narangerel",
+    "Odon",
+    "Otgontenger",
+    "Sukhbaatar",
+    "Tseren",
+    "Tuvshin",
+    "Uugan",
+    "Uuganbayar",
+    "Yalguun",
+    "Zorig",
+    "Ariq",
+    "Borocha",
+    "Chulu",
+    "Dorgu",
+    "Eldeg",
+    "Galdan",
+    "Hadaan",
+    "Jalme",
+    "Khoru",
+    "Mergenai",
+    "Naranbaatar",
+    "Qoridai",
+    "Sengge",
+    "Togai",
+    "Uruq",
+    "Yisui",
+    "Zanab",
+    "Khurai",
+    "Temuge"
+];
+
+
+// ==========================================
+// LAST NAME / CLAN NAME DIRECTORY
+// ==========================================
+
+const lastNames = [
+    "Khan",
+    "Noyan",
+    "Baatar",
+    "Qorchi",
+    "Temuge",
+    "Tarkhan",
+    "Borjigin",
+    "Keshig",
+    "Oirat",
+    "Mongke",
+    "Tumen",
+    "Altan",
+    "Khorchin",
+    "Qasar",
+    "Jochi",
+    "Orlok",
+    "Bayan",
+    "Suld",
+    "Tengri",
+    "Kaidu",
+    "Mergen",
+    "Boro",
+    "Khasar",
+    "Arslan",
+    "Qulan",
+    "Suboden",
+    "Chuluun",
+    "Batu",
+    "Esen",
+    "Jangar",
+    "Khur",
+    "Naran",
+    "Toghrul",
+    "Mangu",
+    "Saran",
+    "Khor",
+    "Yesugei",
+    "Ong",
+    "Kublai",
+    "Temur",
+    "Borchu",
+    "Kesh",
+    "Jebe",
+    "Altai",
+    "Sukh",
+    "Ulan",
+    "Moran",
+    "Qor",
+    "Onggirat",
+    "Khong",
+    "Orda",
+    "Jalair",
+    "Khorol",
+    "Tarkai",
+    "Ochir",
+    "Suldar",
+    "Nergui",
+    "Tsolmon",
+    "Khuriltai",
+    "Boroq",
+    "Aruq",
+    "Bayanq",
+    "Chagatai",
+    "Delger",
+    "Erden",
+    "Gurhan",
+    "Hadaan",
+    "Iltan",
+    "Jalme",
+    "Khurgen",
+    "Mandakh",
+    "Narangerel",
+    "Otgontenger",
+    "Qoridai",
+    "Sengge",
+    "Togai",
+    "Uruq",
+    "Yisui",
+    "Zorig",
+    "Aldar",
+    "Amar",
+    "Anar",
+    "Ariun",
+    "Bileg",
+    "Bilguun",
+    "Buyan",
+    "Dalan",
+    "Erkh",
+    "Galdan",
+    "Hulan",
+    "Ider",
+    "Jargal",
+    "Khoru",
+    "Munkh",
+    "Odon",
+    "Tseren",
+    "Tuvshin",
+    "Uugan",
+    "Yalguun",
+    "Zanab",
+    "Temugei",
+    "Borjiginai",
+    "Khorchinai",
+    "Baatarin",
+    "Chuluut",
+    "Jochin",
+    "Keshigar",
+    "Mongoljin",
+    "Noyanin",
+    "Ordaq",
+    "Tengriin",
+    "Tarkhanai",
+    "Suldai",
+    "Qulanar",
+    "Khaidar",
+    "Bayanar"
+];
+
+
+// ==========================================
+// WARRIOR EPITHET DIRECTORY
+// ==========================================
+
+const epithets = [
+    "the Stormrider",
+    "the Windborn",
+    "the Unbroken",
+    "the Swiftblade",
+    "the Thunderhoof",
+    "the Unyielding",
+    "the Stormcaller",
+    "the Red Gale",
+    "the Sky Hunter",
+    "the Iron Wind",
+    "the Dawnstrider",
+    "the Silent Spear",
+    "Death on the Wind",
+    "the Unerring Arrow",
+    "the White Tempest",
+    "Ghost of the Steppe",
+    "the Eternal Rider",
+    "the Storm's Edge",
+    "the Crimson Gale",
+    "the Far Seeker",
+    "the Last Rider",
+    "the Sky Reaver",
+    "the Unbowed",
+    "the Wolf of Chogoris",
+    "the Swift Shadow",
+    "the Thunder Spear",
+    "the Wind's Fury",
+    "the Unforgotten",
+    "the Steadfast",
+    "the White Lance",
+    "the Great Pursuer",
+    "the Silent Storm",
+    "the Far-Strider",
+    "the Storm's Wrath",
+    "the Blade Unbroken",
+    "the Sky's Vengeance",
+    "the Dawn Hunter",
+    "the Swift Death",
+    "the Wandering Storm",
+    "the Eternal Spear",
+    "the Red Thunder",
+    "the Unseen Gale",
+    "the Star Chaser",
+    "the Steppe's Fury",
+    "the Last Spear",
+    "the Boundless Rider",
+    "the Storm's Heir",
+    "the Skyborne",
+    "the White Shadow",
+    "the Unrelenting",
+    "the Far Wanderer",
+    "the Thunder's Herald",
+    "the Endless Pursuer",
+    "the Stormforged",
+    "the Wind's Champion",
+    "the Horizon Seeker",
+    "the Crimson Spear",
+    "the Unconquered",
+    "the Pale Rider",
+    "the Thunder's Wrath",
+    "the Steppe Warden",
+    "the Sky's Sentinel",
+    "the Distant Thunder",
+    "the Iron Rider",
+    "the Gale's Fury",
+    "the Swift Tempest",
+    "the Unchained",
+    "the Blade of the Dawn",
+    "the Storm's Resolve",
+    "the White Reaper",
+    "the Celestial Rider",
+    "the Thunderborn",
+    "the Wind's Requiem",
+    "the Unshaken",
+    "the Spear of Heaven",
+    "the Red Wanderer",
+    "the Silent Reaver",
+    "the Last Thunder",
+    "the Horizon's Edge",
+    "the Storm's Judgment",
+    "the Sky's Wrath",
+    "the Boundless Storm",
+    "the Golden Lance",
+    "the Tempest's Son",
+    "the Shadow of Chogoris",
+    "the Unrelenting Gale",
+    "the Wind's Vengeance",
+    "the Storm's Fang",
+    "the Far Horizon",
+    "the Thunder's Blade",
+    "the Eternal Hunt",
+    "the Steppe's Guardian",
+    "the Red Comet",
+    "the Unbroken Spear",
+    "the Rider of Storms",
+    "the Emperor's Gale",
+    "the Khan's Shadow"
+];
+
+
+// ==========================================
+// POPULATE THE THREE SELECTION LISTS
+// ==========================================
+
+function populateList(elementId, names, defaultText) {
+
+    const dropdown = document.getElementById(elementId);
+
+    names.forEach(function(name) {
+
+        const option = document.createElement("option");
+
+        option.value = name;
+        option.textContent = name;
+
+        dropdown.appendChild(option);
+
+    });
+
+}
+
+populateList("firstName", firstNames);
+populateList("lastName", lastNames);
+populateList("epithet", epithets);
+
+
+// ==========================================
+// ASSEMBLE THE CHOGORIAN NAME
+// ==========================================
+
+function assembleName() {
+
+    const first = document.getElementById("firstName").value;
+    const last = document.getElementById("lastName").value;
+    const epithet = document.getElementById("epithet").value;
+
+    if (!first || !last) {
+
+        alert("Please select both a first name and a last name before assembling your identity.");
+
+        return;
+    }
+
+    let completeName = first + " " + last;
+
+    if (epithet) {
+        completeName += ", " + epithet;
+    }
+
+    document.getElementById("selectedName").textContent = completeName;
+
+}
+
+
+// ==========================================
+// COPY COMPLETED NAME
+// ==========================================
+
+async function copyName() {
+
+    const name = document.getElementById("selectedName").textContent;
+
+    if (name === "Awaiting Your Selection...") {
+
+        alert("Please assemble your Chogorian name first.");
+
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(name);
+
+        alert("Chogorian name copied!");
+
+    } catch (error) {
+
+        const temporary = document.createElement("textarea");
+
+        temporary.value = name;
+
+        document.body.appendChild(temporary);
+
+        temporary.select();
+
+        document.execCommand("copy");
+
+        temporary.remove();
+
+        alert("Chogorian name copied!");
+
+    }
+
+}
+
+
+// ==========================================
+// RESET SELECTIONS
+// ==========================================
+
+function resetSelection() {
+
+    document.getElementById("firstName").selectedIndex = 0;
+
+    document.getElementById("lastName").selectedIndex = 0;
+
+    document.getElementById("epithet").selectedIndex = 0;
+
+    document.getElementById("selectedName").textContent =
+        "Awaiting Your Selection...";
+
+}
+
+
+// ==========================================
+// BUTTON EVENTS
+// ==========================================
+
+document.getElementById("assembleButton")
+    .addEventListener("click", assembleName);
+
+document.getElementById("copyButton")
+    .addEventListener("click", copyName);
+
+document.getElementById("resetButton")
+    .addEventListener("click", resetSelection);
+
+</script>
+
+</body>
+</html>
