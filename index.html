@@ -5,198 +5,227 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The Great Hunt | Chogorian Name Directory</title>
+<title>The Steppe Name Archive</title>
+<meta name="description" content="An independent directory of Mongolian given names, patronymics, and historical steppe clan and tribal names.">
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+    --background: #151515;
+    --panel: #202020;
+    --panel-light: #292929;
+    --gold: #c6a45b;
+    --gold-light: #e0c47d;
+    --red: #8d2929;
+    --red-hover: #a93636;
+    --text: #eeeeee;
+    --muted: #a9a9a9;
+    --border: #414141;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(ellipse at top, #30343a, #171a1e 60%, #0c0e11);
-    color: #eee8dc;
-    font-family: Georgia, serif;
+    background:
+        radial-gradient(circle at top, #29251d 0%, transparent 45%),
+        var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
 }
 
 .container {
-    width: 100%;
-    max-width: 810px;
-    min-height: 100vh;
-    padding: 45px;
-    text-align: center;
-    background: rgba(15,18,22,.95);
-    border-left: 1px solid #77736a;
-    border-right: 1px solid #77736a;
-    box-shadow: 0 0 35px rgba(0,0,0,.6);
+    width: 92%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 0 35px;
 }
 
-.symbol {
-    font-size: 42px;
-    color: #c6a75e;
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.emblem {
+    font-size: 43px;
+    color: var(--gold);
     margin-bottom: 12px;
 }
 
 h1 {
-    font-size: 40px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
+    color: var(--gold);
+    font-size: clamp(30px, 6vw, 46px);
+    letter-spacing: 3px;
     margin: 0;
-    color: #eee8dc;
+    text-transform: uppercase;
 }
 
 .subtitle {
-    color: #c5a45e;
-    font-size: 13px;
-    letter-spacing: 4px;
-    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 3px;
     text-transform: uppercase;
+    margin-top: 12px;
+}
+
+.intro {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: #c6c6c6;
+    line-height: 1.7;
+    font-size: 15px;
 }
 
 .divider {
-    width: 85%;
-    height: 1px;
-    background: #8c784d;
-    margin: 35px auto;
+    width: 110px;
+    height: 2px;
+    background: var(--gold);
+    margin: 27px auto;
 }
 
-.description {
-    color: #aaa9a4;
-    line-height: 1.8;
-    font-size: 16px;
-    margin-bottom: 35px;
+.directory {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
 }
 
 .section-title {
-    text-align: left;
-    color: #c5a45e;
-    font-size: 14px;
+    color: var(--gold);
+    font-size: 19px;
+    text-align: center;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin: 25px 0 12px;
+    margin: 0 0 28px;
 }
 
-.section-description {
-    text-align: left;
-    color: #999a9a;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: -3px 0 12px;
+.field { margin-bottom: 24px; }
+
+label {
+    display: block;
+    color: var(--gold-light);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
 }
 
 select {
     width: 100%;
-    padding: 17px 20px;
-    background: #24282d;
-    border: 1px solid #716b60;
-    border-radius: 4px;
-    color: #eee8dc;
-    font-size: 16px;
-    margin-bottom: 12px;
+    padding: 14px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
     font-family: Georgia, serif;
+    font-size: 16px;
     outline: none;
 }
 
-select:focus {
-    border-color: #c5a45e;
+select:focus { border-color: var(--gold); }
+
+select option {
+    background: var(--panel-light);
+    color: var(--text);
 }
 
-.result {
-    min-height: 135px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: #202429;
-    border: 1px solid #8c784d;
-    padding: 25px 15px;
-    margin: 35px 0 25px;
-}
-
-.result-label {
+.hint {
+    color: var(--muted);
     font-size: 12px;
-    color: #c5a45e;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-#selectedName {
-    font-size: 30px;
-    color: #f0e6d1;
-    overflow-wrap: anywhere;
+    margin-top: 7px;
+    line-height: 1.6;
 }
 
 button {
-    width: 100%;
-    padding: 18px;
-    margin-top: 10px;
-    border: 1px solid #c5a45e;
-    background: #a52b27;
-    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 14px 22px;
+    font-family: Georgia, serif;
     font-size: 14px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     cursor: pointer;
-    font-family: Georgia, serif;
+    transition: 0.2s ease;
 }
 
-button:hover {
-    background: #c23a34;
+.primary-button {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    margin-top: 8px;
 }
 
-.copy-button {
-    background: #292d32;
-    border-color: #77736a;
+.primary-button:hover { background: var(--red-hover); }
+
+.secondary-button {
+    background: #373737;
+    color: var(--gold-light);
+    border: 1px solid var(--border);
 }
 
-.copy-button:hover {
-    background: #41464d;
+.secondary-button:hover { background: #484848; }
+
+.result {
+    margin-top: 30px;
+    padding: 25px 18px;
+    background: #181818;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    text-align: center;
+    display: none;
 }
 
-.reset-button {
-    background: transparent;
-    border-color: #77736a;
-    color: #aaa9a4;
-}
-
-.reset-button:hover {
-    background: #292d32;
-}
-
-.footer {
-    margin-top: 40px;
-    color: #777873;
+.result-label {
+    color: var(--muted);
     font-size: 12px;
-    letter-spacing: 1px;
-    line-height: 1.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.result-name {
+    color: var(--gold-light);
+    font-size: clamp(22px, 5vw, 32px);
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.result-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.note {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    font-weight: normal;
 }
 
 @media (max-width: 600px) {
-    body {
-        padding: 0;
-    }
-
-    .container {
-        padding: 40px 22px;
-    }
-
-    h1 {
-        font-size: 28px;
-        letter-spacing: 3px;
-    }
-
-    .description {
-        font-size: 14px;
-    }
-
-    #selectedName {
-        font-size: 24px;
-    }
+    .container { padding-top: 35px; }
+    .directory { padding: 22px 17px; }
+    .result-buttons button { width: 100%; }
 }
 </style>
 </head>
@@ -205,588 +234,504 @@ button:hover {
 
 <div class="container">
 
-    <div class="symbol">⚔</div>
-
-    <h1>The Great Hunt</h1>
-
-    <div class="subtitle">
-        Chogorian Name Directory
-    </div>
-
+<header>
+    <div class="emblem">⚔</div>
+    <h1>The Steppe Name Archive</h1>
+    <div class="subtitle">Mongolian Name Directory</div>
     <div class="divider"></div>
 
-    <p class="description">
-        Every warrior of Chogoris carries a name worthy of remembrance.
-        Browse the naming directory and choose the name, lineage,
-        and epithet by which you shall be known upon the Great Hunt.
+    <p class="intro">
+        Explore a collection of Mongolian personal names,
+        patronymics, and historical steppe clan and tribal names.
+        Assemble a distinctive identity from the archive.
     </p>
+</header>
 
+<main class="directory">
 
-    <!-- FIRST NAME SELECTION -->
+    <h2 class="section-title">Assemble Your Name</h2>
 
-    <div class="section-title">
-        I. First Name
-    </div>
-
-    <p class="section-description">
-        Choose the name by which your warrior shall be known.
-    </p>
-
-    <select id="firstName">
-        <option value="">Select a First Name</option>
-    </select>
-
-
-    <!-- LAST NAME SELECTION -->
-
-    <div class="section-title">
-        II. Last Name / Clan Name
-    </div>
-
-    <p class="section-description">
-        Choose the clan or family name that shall accompany your warrior.
-    </p>
-
-    <select id="lastName">
-        <option value="">Select a Last Name</option>
-    </select>
-
-
-    <!-- EPITHET SELECTION -->
-
-    <div class="section-title">
-        III. Warrior Epithet
-    </div>
-
-    <p class="section-description">
-        Choose an earned title, battlefield distinction, or leave it blank.
-    </p>
-
-    <select id="epithet">
-        <option value="">No Epithet</option>
-    </select>
-
-
-    <!-- FINAL NAME DISPLAY -->
-
-    <div class="result">
-
-        <div class="result-label">
-            Your Chogorian Name
+    <div class="field">
+        <label for="givenName">Given Name</label>
+        <select id="givenName">
+            <option value="">Choose a given name</option>
+        </select>
+        <div class="hint">
+            Your personal name. The collection includes masculine,
+            feminine, and gender-neutral examples.
         </div>
-
-        <div id="selectedName" aria-live="polite">
-            Awaiting Your Selection...
-        </div>
-
     </div>
 
+    <div class="field">
+        <label for="fatherName">Father's Name / Patronymic</label>
+        <select id="fatherName">
+            <option value="">No patronymic</option>
+        </select>
+        <div class="hint">
+            Select a name to represent the father's given name.
+            This is a simplified roleplay format.
+        </div>
+    </div>
 
-    <button id="assembleButton" type="button">
+    <div class="field">
+        <label for="clanName">Historical Clan / Tribal Name</label>
+        <select id="clanName">
+            <option value="">No clan or lineage name</option>
+        </select>
+        <div class="hint">
+            Historical clan and tribal names are included for
+            character creation. They are not interchangeable
+            with modern Mongolian surnames.
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="epithet">Warrior Epithet</label>
+        <select id="epithet">
+            <option value="">No Epithet</option>
+        </select>
+        <div class="hint">
+            Optional. These descriptive titles are original
+            fictional additions, not traditional Mongolian names.
+        </div>
+    </div>
+
+    <button class="primary-button" onclick="assembleName()">
         Assemble My Name
     </button>
 
-    <button class="copy-button" id="copyButton" type="button">
-        Copy Name
-    </button>
+    <div class="result" id="result">
+        <div class="result-label">Your Assembled Name</div>
+        <div class="result-name" id="resultName"></div>
 
-    <button class="reset-button" id="resetButton" type="button">
-        Reset Selection
-    </button>
-
-
-    <div class="footer">
-        FOR THE KHAN. FOR THE CHAPTER. FOR THE EMPEROR.
-        <br>
-        THE GREAT HUNT NEVER ENDS.
+        <div class="result-buttons">
+            <button class="secondary-button" onclick="copyName()">
+                Copy Name
+            </button>
+            <button class="secondary-button" onclick="resetSelection()">
+                Reset Selection
+            </button>
+        </div>
     </div>
+
+    <p class="note">
+        Names are displayed using Latin transliterations.
+        Historical clan and tribal names are included as
+        cultural and historical references, not as claims
+        of ancestry or membership.
+    </p>
+
+</main>
+
+<footer>
+    <strong>The Steppe Name Archive</strong><br>
+    An independent, non-commercial fictional naming project.<br>
+    No affiliation with any company, franchise, or intellectual
+    property owner is claimed.<br><br>
+    © 2026 The Steppe Name Archive
+</footer>
 
 </div>
 
-
 <script>
 
-// ==========================================
-// FIRST NAME DIRECTORY
-// ==========================================
+// EXPANDED MONGOLIAN GIVEN NAMES
 
-const firstNames = [
-    "Baatar",
-    "Chogan",
-    "Jochi",
-    "Temur",
-    "Qulan",
-    "Suboden",
-    "Hasik",
-    "Qin",
-    "Jubal",
-    "Khajog",
-    "Boro",
+const givenNames = [
     "Altan",
-    "Khasar",
-    "Mergen",
-    "Toghrul",
-    "Arslan",
-    "Kaidu",
-    "Orlok",
-    "Batu",
-    "Yesugei",
-    "Khorchin",
-    "Naran",
-    "Tengri",
-    "Saran",
-    "Borchu",
-    "Mangu",
-    "Oirat",
-    "Keshig",
-    "Jebe",
-    "Tumen",
-    "Bayan",
-    "Temujin",
-    "Sukh",
-    "Esen",
-    "Kublai",
-    "Ogedei",
-    "Noyan",
-    "Aruq",
-    "Jangar",
-    "Khur",
-    "Sogai",
-    "Yul",
-    "Moran",
-    "Tarkhan",
-    "Ulan",
-    "Qorchi",
-    "Altai",
-    "Chuluun",
-    "Borte",
-    "Qasar",
-    "Khuriltai",
-    "Mongke",
-    "Boroq",
-    "Ochir",
-    "Jalair",
-    "Tarkai",
-    "Orda",
-    "Suld",
-    "Nergui",
-    "Tsolmon",
-    "Aldar",
-    "Amar",
-    "Anar",
-    "Ariun",
-    "Baat",
-    "Bagatur",
-    "Bileg",
+    "Altantsetseg",
+    "Anudari",
+    "Anujin",
+    "Baatar",
+    "Badam",
+    "Bat",
+    "Batbayar",
+    "Batsaikhan",
+    "Batzorig",
     "Bilguun",
-    "Buyan",
-    "Chagatai",
     "Chingis",
-    "Dalan",
-    "Delger",
-    "Erden",
-    "Erkh",
-    "Ganbaatar",
-    "Gantulga",
-    "Gerege",
-    "Gurhan",
-    "Hulan",
-    "Ider",
-    "Iltan",
+    "Chuluunbold",
+    "Dulguun",
+    "Enkh",
+    "Enkhbayar",
+    "Enkhjargal",
+    "Enkhtuya",
+    "Erdene",
+    "Erdenebat",
+    "Erdenebayar",
+    "Erdenezaya",
+    "Gansukh",
+    "Ganbold",
     "Jargal",
-    "Javkhlan",
-    "Khas",
-    "Khulan",
-    "Khurgen",
-    "Mandakh",
     "Munkh",
-    "Narangerel",
-    "Odon",
-    "Otgontenger",
-    "Sukhbaatar",
-    "Tseren",
-    "Tuvshin",
-    "Uugan",
-    "Uuganbayar",
-    "Yalguun",
-    "Zorig",
-    "Ariq",
-    "Borocha",
-    "Chulu",
-    "Dorgu",
-    "Eldeg",
-    "Galdan",
-    "Hadaan",
-    "Jalme",
-    "Khoru",
-    "Mergenai",
-    "Naranbaatar",
-    "Qoridai",
-    "Sengge",
-    "Togai",
-    "Uruq",
-    "Yisui",
-    "Zanab",
-    "Khurai",
-    "Temuge"
-];
-
-
-// ==========================================
-// LAST NAME / CLAN NAME DIRECTORY
-// ==========================================
-
-const lastNames = [
-    "Khan",
-    "Noyan",
-    "Baatar",
-    "Qorchi",
-    "Temuge",
-    "Tarkhan",
-    "Borjigin",
-    "Keshig",
-    "Oirat",
-    "Mongke",
-    "Tumen",
-    "Altan",
-    "Khorchin",
-    "Qasar",
-    "Jochi",
-    "Orlok",
-    "Bayan",
-    "Suld",
-    "Tengri",
-    "Kaidu",
-    "Mergen",
-    "Boro",
-    "Khasar",
-    "Arslan",
-    "Qulan",
-    "Suboden",
-    "Chuluun",
-    "Batu",
-    "Esen",
-    "Jangar",
-    "Khur",
-    "Naran",
-    "Toghrul",
-    "Mangu",
-    "Saran",
-    "Khor",
-    "Yesugei",
-    "Ong",
-    "Kublai",
-    "Temur",
-    "Borchu",
-    "Kesh",
-    "Jebe",
+    "Munkhbat",
+    "Munkh-Erdene",
+    "Narantuya",
+    "Oyun",
+    "Saikhan",
+    "Sarangerel",
+    "Temuulen",
+    "Temujin",
+    "Tsetseg",
+    "Tsetsegmaa",
+    "Tumur",
+    "Tumurbaatar",
+    "Tuul",
+    "Orkhon",
     "Altai",
+    "Tamir",
+    "Bayar",
+    "Bold",
+    "Naran",
+    "Gerel",
+    "Zaya",
     "Sukh",
-    "Ulan",
-    "Moran",
-    "Qor",
-    "Onggirat",
-    "Khong",
-    "Orda",
-    "Jalair",
-    "Khorol",
-    "Tarkai",
-    "Ochir",
-    "Suldar",
-    "Nergui",
-    "Tsolmon",
-    "Khuriltai",
-    "Boroq",
-    "Aruq",
-    "Bayanq",
-    "Chagatai",
-    "Delger",
-    "Erden",
-    "Gurhan",
-    "Hadaan",
-    "Iltan",
-    "Jalme",
-    "Khurgen",
-    "Mandakh",
-    "Narangerel",
-    "Otgontenger",
-    "Qoridai",
-    "Sengge",
-    "Togai",
-    "Uruq",
-    "Yisui",
-    "Zorig",
-    "Aldar",
-    "Amar",
-    "Anar",
+    "Dorj",
+    "Tengis",
     "Ariun",
+    "Ariunaa",
+    "Ariunzaya",
+    "Ariunbold",
+    "Amar",
+    "Amarbayasgalan",
+    "Amgalan",
+    "Ankhbayar",
+    "Ankhjargal",
+    "Badral",
+    "Bayan",
+    "Bayarmaa",
+    "Bayasgalan",
     "Bileg",
-    "Bilguun",
-    "Buyan",
-    "Dalan",
-    "Erkh",
-    "Galdan",
-    "Hulan",
-    "Ider",
-    "Jargal",
-    "Khoru",
-    "Munkh",
-    "Odon",
+    "Bolormaa",
+    "Buyandelger",
+    "Chinbat",
+    "Chinbold",
+    "Davaajargal",
+    "Davaadorj",
+    "Delger",
+    "Delgermaa",
+    "Enkhmaa",
+    "Enkhtur",
+    "Erkhembayar",
+    "Gantulga",
+    "Gantumur",
+    "Gansorig",
+    "Gerelmaa",
+    "Javkhlan",
+    "Khuslen",
+    "Lkhagvasuren",
+    "Munkhdelger",
+    "Munkhjin",
+    "Munkhtuya",
+    "Nomin",
+    "Nomindari",
+    "Odbayar",
+    "Odgerel",
+    "Otgontuya",
+    "Purev",
+    "Saruul",
+    "Sarnai",
+    "Solongo",
+    "Sodgerel",
     "Tseren",
+    "Tserendulam",
     "Tuvshin",
-    "Uugan",
-    "Yalguun",
-    "Zanab",
-    "Temugei",
-    "Borjiginai",
-    "Khorchinai",
-    "Baatarin",
-    "Chuluut",
-    "Jochin",
-    "Keshigar",
-    "Mongoljin",
-    "Noyanin",
-    "Ordaq",
-    "Tengriin",
-    "Tarkhanai",
-    "Suldai",
-    "Qulanar",
-    "Khaidar",
-    "Bayanar"
+    "Tuvshinbayar",
+    "Uuganbayar",
+    "Uugantsetseg",
+    "Uyanga",
+    "Yesui",
+    "Zolboo",
+    "Zolzaya",
+    "Zorig",
+    "Zorigoo",
+    "Aldar",
+    "Aldarkhaan",
+    "Bilegt",
+    "Bilegtbaatar",
+    "Chinзориг",
+    "Erkhes",
+    "Khulan",
+    "Munkhsaikhan",
+    "Namuun",
+    "Namuunaa",
+    "Odon",
+    "Odsuren",
+    "Sukhbaatar",
+    "Tungalag",
+    "Uran",
+    "Uranbileg",
+    "Uyangaa",
+    "Zolbayar",
+    "Zuunbayan"
 ];
 
+// EXPANDED FATHER'S NAME / PATRONYMIC OPTIONS
 
-// ==========================================
-// WARRIOR EPITHET DIRECTORY
-// ==========================================
+const fatherNames = [
+    "Altan",
+    "Baatar",
+    "Badam",
+    "Bat",
+    "Batbayar",
+    "Batsaikhan",
+    "Batzorig",
+    "Bilguun",
+    "Chingis",
+    "Chuluunbold",
+    "Dulguun",
+    "Enkh",
+    "Enkhbayar",
+    "Enkhjargal",
+    "Erdene",
+    "Erdenebat",
+    "Gansukh",
+    "Ganbold",
+    "Jargal",
+    "Munkh",
+    "Munkhbat",
+    "Narantuya",
+    "Oyun",
+    "Temuulen",
+    "Temujin",
+    "Tumur",
+    "Tumurbaatar",
+    "Bayar",
+    "Bold",
+    "Sukh",
+    "Dorj",
+    "Tengis",
+    "Ariun",
+    "Amar",
+    "Amgalan",
+    "Bayan",
+    "Bayasgalan",
+    "Chinbat",
+    "Chinbold",
+    "Davaadorj",
+    "Delger",
+    "Enkhtur",
+    "Gantulga",
+    "Gantumur",
+    "Gansorig",
+    "Javkhlan",
+    "Khuslen",
+    "Lkhagvasuren",
+    "Nomin",
+    "Odbayar",
+    "Odgerel",
+    "Purev",
+    "Saruul",
+    "Sodgerel",
+    "Tseren",
+    "Tuvshin",
+    "Tuvshinbayar",
+    "Uuganbayar",
+    "Zorig",
+    "Sukhbaatar"
+];
+
+// HISTORICAL MONGOLIAN CLANS AND STEPPE TRIBAL GROUPS
+// Historical spellings and transliterations vary.
+// These are not modern family surnames.
+
+const clanNames = [
+    "Borjigin",
+    "Kereit",
+    "Merkit",
+    "Naiman",
+    "Onggirat",
+    "Jalayir",
+    "Uriankhai",
+    "Tatar",
+    "Oirat",
+    "Manghud",
+    "Tayichiud",
+    "Barlas",
+    "Suldus",
+    "Besud",
+    "Arulat",
+    "Jurkin",
+    "Qatagin",
+    "Salji'ut",
+    "Qonggirad",
+    "Baarin",
+    "Bayaud",
+    "Eljigin",
+    "Khatagin",
+    "Uru'ud",
+    "Jajirat",
+    "Dorben",
+    "Ikires",
+    "Qorolas",
+    "Onggud",
+    "Tangut",
+    "Uyghur",
+    "Kyrgyz",
+    "Sonit",
+    "Tümed",
+    "Qongqotan",
+    "Negüs",
+    "Arghun",
+    "Urad",
+    "Kharchin",
+    "Qipchaq",
+    "Bekrin",
+    "Qarluq",
+    "Dughlat",
+    "Durman",
+    "Barin",
+    "Ushin",
+    "Sartuul",
+    "Asud",
+    "Qorchi"
+];
+
+// ORIGINAL FICTIONAL WARRIOR EPITHETS
 
 const epithets = [
-    "the Stormrider",
-    "the Windborn",
-    "the Unbroken",
-    "the Swiftblade",
-    "the Thunderhoof",
-    "the Unyielding",
-    "the Stormcaller",
-    "the Red Gale",
-    "the Sky Hunter",
-    "the Iron Wind",
-    "the Dawnstrider",
-    "the Silent Spear",
-    "Death on the Wind",
-    "the Unerring Arrow",
-    "the White Tempest",
-    "Ghost of the Steppe",
-    "the Eternal Rider",
-    "the Storm's Edge",
-    "the Crimson Gale",
-    "the Far Seeker",
-    "the Last Rider",
-    "the Sky Reaver",
-    "the Unbowed",
-    "the Wolf of Chogoris",
-    "the Swift Shadow",
-    "the Thunder Spear",
-    "the Wind's Fury",
-    "the Unforgotten",
-    "the Steadfast",
-    "the White Lance",
-    "the Great Pursuer",
-    "the Silent Storm",
-    "the Far-Strider",
-    "the Storm's Wrath",
-    "the Blade Unbroken",
-    "the Sky's Vengeance",
-    "the Dawn Hunter",
-    "the Swift Death",
-    "the Wandering Storm",
-    "the Eternal Spear",
-    "the Red Thunder",
-    "the Unseen Gale",
-    "the Star Chaser",
-    "the Steppe's Fury",
-    "the Last Spear",
-    "the Boundless Rider",
-    "the Storm's Heir",
-    "the Skyborne",
-    "the White Shadow",
-    "the Unrelenting",
-    "the Far Wanderer",
-    "the Thunder's Herald",
-    "the Endless Pursuer",
-    "the Stormforged",
-    "the Wind's Champion",
-    "the Horizon Seeker",
-    "the Crimson Spear",
-    "the Unconquered",
-    "the Pale Rider",
-    "the Thunder's Wrath",
-    "the Steppe Warden",
-    "the Sky's Sentinel",
-    "the Distant Thunder",
-    "the Iron Rider",
-    "the Gale's Fury",
-    "the Swift Tempest",
-    "the Unchained",
-    "the Blade of the Dawn",
-    "the Storm's Resolve",
-    "the White Reaper",
-    "the Celestial Rider",
-    "the Thunderborn",
-    "the Wind's Requiem",
-    "the Unshaken",
-    "the Spear of Heaven",
-    "the Red Wanderer",
-    "the Silent Reaver",
-    "the Last Thunder",
-    "the Horizon's Edge",
-    "the Storm's Judgment",
-    "the Sky's Wrath",
-    "the Boundless Storm",
-    "the Golden Lance",
-    "the Tempest's Son",
-    "the Shadow of Chogoris",
-    "the Unrelenting Gale",
-    "the Wind's Vengeance",
-    "the Storm's Fang",
-    "the Far Horizon",
-    "the Thunder's Blade",
-    "the Eternal Hunt",
-    "the Steppe's Guardian",
-    "the Red Comet",
-    "the Unbroken Spear",
-    "the Rider of Storms",
-    "the Emperor's Gale",
-    "the Khan's Shadow"
+    "The Storm Rider",
+    "The Iron Wolf",
+    "The Eagle of the Steppe",
+    "The Unbroken",
+    "The Thunder Spear",
+    "The Last Khan",
+    "The Red Falcon",
+    "The Wind Walker",
+    "The Oathkeeper",
+    "The Golden Standard",
+    "The Silent Arrow",
+    "The Wolf of the Plains",
+    "The Farstrider",
+    "The Sky Hunter",
+    "The Iron Standard",
+    "The Dread Rider",
+    "The White Falcon",
+    "The Ashen Blade",
+    "The Eternal Wanderer",
+    "The Storm Herald",
+    "The Unyielding",
+    "The Black Banner",
+    "The Dawn Rider",
+    "The Spear of Heaven",
+    "The Horse Lord",
+    "The Swift Blade",
+    "The Crimson Hawk",
+    "The Last Sentinel",
+    "The Thunderborn",
+    "The Wild Wind",
+    "The Golden Wolf",
+    "The Mountain's Wrath",
+    "The Steppe Reaper",
+    "The Lone Vanguard",
+    "The Skybreaker",
+    "The Iron Resolve",
+    "The Horizon Walker",
+    "The Moonlit Rider",
+    "The Keeper of Oaths",
+    "The Endless March"
 ];
 
+// POPULATE SELECT MENUS
 
-// ==========================================
-// POPULATE THE THREE SELECTION LISTS
-// ==========================================
+function populateList(elementId, names) {
+    const select = document.getElementById(elementId);
 
-function populateList(elementId, names, defaultText) {
-
-    const dropdown = document.getElementById(elementId);
-
-    names.forEach(function(name) {
-
+    names.forEach(name => {
         const option = document.createElement("option");
-
         option.value = name;
         option.textContent = name;
-
-        dropdown.appendChild(option);
-
+        select.appendChild(option);
     });
-
 }
 
-populateList("firstName", firstNames);
-populateList("lastName", lastNames);
+populateList("givenName", givenNames);
+populateList("fatherName", fatherNames);
+populateList("clanName", clanNames);
 populateList("epithet", epithets);
 
 
-// ==========================================
-// ASSEMBLE THE CHOGORIAN NAME
-// ==========================================
+// ASSEMBLE THE NAME
 
 function assembleName() {
-
-    const first = document.getElementById("firstName").value;
-    const last = document.getElementById("lastName").value;
+    const given = document.getElementById("givenName").value;
+    const father = document.getElementById("fatherName").value;
+    const clan = document.getElementById("clanName").value;
     const epithet = document.getElementById("epithet").value;
 
-    if (!first || !last) {
-
-        alert("Please select both a first name and a last name before assembling your identity.");
-
+    if (!given) {
+        alert("Please select a given name.");
         return;
     }
 
-    let completeName = first + " " + last;
+    let assembledName = "";
+
+    if (clan) {
+        assembledName += clan + " ";
+    }
+
+    if (father) {
+        assembledName += father + " ";
+    }
+
+    assembledName += given;
 
     if (epithet) {
-        completeName += ", " + epithet;
+        assembledName += ", " + epithet;
     }
 
-    document.getElementById("selectedName").textContent = completeName;
-
+    document.getElementById("resultName").textContent = assembledName;
+    document.getElementById("result").style.display = "block";
 }
 
 
-// ==========================================
-// COPY COMPLETED NAME
-// ==========================================
+// COPY THE NAME
 
-async function copyName() {
+function copyName() {
+    const name = document.getElementById("resultName").textContent;
 
-    const name = document.getElementById("selectedName").textContent;
+    if (!name) return;
 
-    if (name === "Awaiting Your Selection...") {
-
-        alert("Please assemble your Chogorian name first.");
-
-        return;
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(name)
+            .then(() => alert("Name copied to clipboard!"))
+            .catch(() => fallbackCopy(name));
+    } else {
+        fallbackCopy(name);
     }
+}
+
+function fallbackCopy(text) {
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
+
+    document.body.appendChild(temporary);
+    temporary.select();
 
     try {
-
-        await navigator.clipboard.writeText(name);
-
-        alert("Chogorian name copied!");
-
-    } catch (error) {
-
-        const temporary = document.createElement("textarea");
-
-        temporary.value = name;
-
-        document.body.appendChild(temporary);
-
-        temporary.select();
-
         document.execCommand("copy");
-
-        temporary.remove();
-
-        alert("Chogorian name copied!");
-
+        alert("Name copied to clipboard!");
+    } catch (error) {
+        alert("Unable to copy automatically. Please copy the name manually.");
     }
 
+    document.body.removeChild(temporary);
 }
 
 
-// ==========================================
-// RESET SELECTIONS
-// ==========================================
+// RESET ALL SELECTIONS
 
 function resetSelection() {
-
-    document.getElementById("firstName").selectedIndex = 0;
-
-    document.getElementById("lastName").selectedIndex = 0;
-
+    document.getElementById("givenName").selectedIndex = 0;
+    document.getElementById("fatherName").selectedIndex = 0;
+    document.getElementById("clanName").selectedIndex = 0;
     document.getElementById("epithet").selectedIndex = 0;
 
-    document.getElementById("selectedName").textContent =
-        "Awaiting Your Selection...";
-
+    document.getElementById("result").style.display = "none";
+    document.getElementById("resultName").textContent = "";
 }
-
-
-// ==========================================
-// BUTTON EVENTS
-// ==========================================
-
-document.getElementById("assembleButton")
-    .addEventListener("click", assembleName);
-
-document.getElementById("copyButton")
-    .addEventListener("click", copyName);
-
-document.getElementById("resetButton")
-    .addEventListener("click", resetSelection);
 
 </script>
 
